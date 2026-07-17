@@ -1,0 +1,12 @@
+docker run -d \
+  --name my-postgres \
+  -p 5432:5432 \
+  -e POSTGRES_PASSWORD=password \
+  -v pgdata:/var/lib/postgresql/data \
+  --restart unless-stopped \
+  postgres
+
+docker rm -f my-postgres
+
+
+npx prisma studio
